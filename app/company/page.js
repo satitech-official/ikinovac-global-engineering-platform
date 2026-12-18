@@ -1,7 +1,8 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import { CompanyPage } from '@/components/ContentPages';
 
-export const metadata = {
+export const metadata = pageMetadata('/company/', {
   title: 'Industrial Sourcing & Procurement Company',
   description: 'IKINOVAC GLOBAL supports international industrial buyers with engineering-led sourcing, procurement, project supply, MRO and technical coordination.',
   alternates: { canonical: '/company/', languages: { en: '/company/', 'x-default': '/company/' } },
@@ -19,7 +20,7 @@ export const metadata = {
     url: '/company/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const siteUrl = 'https://www.ikinovac.com';

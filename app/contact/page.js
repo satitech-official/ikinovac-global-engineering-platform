@@ -1,7 +1,8 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import { ContactPage } from '@/components/ContentPages';
 
-export const metadata = {
+export const metadata = pageMetadata('/contact/', {
   title: 'Industrial RFQ & Procurement Enquiry',
   description: 'Send IKINOVAC GLOBAL your industrial sourcing, MRO or project procurement RFQ with specifications, quantity, destination and delivery requirements.',
   alternates: { canonical: '/contact/', languages: { en: '/contact/', 'x-default': '/contact/' } },
@@ -19,7 +20,7 @@ export const metadata = {
     url: '/contact/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const contactSchema = {

@@ -1,5 +1,6 @@
 'use client';
 
+import { pageCopy } from '@/lib/site-cms';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { catalogueCategories, catalogueProducts } from '@/lib/catalogue';
@@ -17,6 +18,7 @@ const shelfProductIds = ['valves-ball-valves', 'pipe-fittings-flanges-pipes-seam
 const shelfProducts = shelfProductIds.map(id => catalogueProducts.find(product => product.id === id)).filter(Boolean);
 
 export default function HomePage() {
+  const copy = pageCopy('/');
   const [activeProcess, setActiveProcess] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [heroOffset, setHeroOffset] = useState({ x: 0, y: 0 });
@@ -47,7 +49,7 @@ export default function HomePage() {
       <div className="hero-gold-trace" aria-hidden="true" />
       <div className="hero-image-chips" aria-label="IKINOVAC capabilities"><span><b>01</b><small>GLOBAL<br />SUPPLY</small></span><span><b>02</b><small>QUALITY<br />FOCUSED</small></span><span><b>03</b><small>PROJECT<br />SUPPORT</small></span></div>
       <p className="hero-image-title" aria-hidden="true">INDUSTRIAL<br />SOLUTIONS</p>
-      <div className="home-hero-copy"><p className="eyebrow hero-reveal">IKINOVAC GLOBAL (IG) / INDUSTRIAL ENGINEERING PARTNER</p><h1><span className="hero-line">ENGINEERING</span><span className="hero-line"><em>THAT MOVES</em></span><span className="hero-line">INDUSTRY.</span></h1><p className="hero-reveal hero-copy-delay">Engineering-led industrial supply, sourcing and project support for critical operations across global industries.</p><div className="hero-buttons hero-reveal hero-copy-delay-2"><Link className="button button-dark" href="/products">Explore products <span>→</span></Link><Link className="button button-outline" href="/contact">Request a quote <span>→</span></Link></div></div>
+      <div className="home-hero-copy"><p className="eyebrow hero-reveal">IKINOVAC GLOBAL (IG) / INDUSTRIAL ENGINEERING PARTNER</p><h1>{copy.heading || <><span className="hero-line">ENGINEERING</span><span className="hero-line"><em>THAT MOVES</em></span><span className="hero-line">INDUSTRY.</span></>}</h1><p className="hero-reveal hero-copy-delay">{copy.intro || <>Engineering-led industrial supply, sourcing and project support for critical operations across global industries.</>}</p><div className="hero-buttons hero-reveal hero-copy-delay-2"><Link className="button button-dark" href="/products">Explore products <span>→</span></Link><Link className="button button-outline" href="/contact">Request a quote <span>→</span></Link></div></div>
       <div className="hero-kinetic-visual" aria-hidden="true"><i className="hero-kinetic-ring" /><div className="hero-kinetic-object" style={{ backgroundImage: `url(${assetUrl('/assets/hero/ikinovac-kinetic-valve-hero.png')})`, '--hero-x': `${heroOffset.x}px`, '--hero-y': `${heroOffset.y}px` }} /><span>PRECISION / IN MOTION</span></div>
       <div className="hero-editorial-row"><span><b>01</b> GLOBAL ENGINEERING <i>→</i></span><span><b>02</b> PROCUREMENT <i>→</i></span><span><b>03</b> TECHNICAL SOURCING <i>→</i></span></div>
       <div className="hero-coordinate"><span>SCROLL TO DISCOVER ↓</span></div>

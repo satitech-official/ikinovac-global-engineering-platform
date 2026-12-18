@@ -1,10 +1,11 @@
+import { pageMetadata } from '@/lib/site-cms';
 import Link from 'next/link';
 import PublicPage from '@/components/PublicPage';
 import { globalMarkets } from '@/lib/markets';
 
 const siteUrl = 'https://www.ikinovac.com';
 
-export const metadata = {
+export const metadata = pageMetadata('/global-presence/africa/', {
   title: 'Industrial Supply & Procurement in Africa',
   description: 'Industrial sourcing, valves, pumps, piping, automation, instrumentation, MRO and project procurement across major African markets.',
   alternates: { canonical: '/global-presence/africa/', languages: { en: '/global-presence/africa/', 'x-default': '/global-presence/africa/' } },
@@ -24,7 +25,7 @@ export const metadata = {
     url: '/global-presence/africa/',
     images: ['/og.png']
   }
-};
+});
 
 export default function AfricaPage() {
   const africaMarkets = globalMarkets.filter(market => market.region === 'Africa');

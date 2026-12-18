@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site-cms';
 import { notFound } from 'next/navigation';
 import PublicPage from '@/components/PublicPage';
 import { CategoryView } from '@/components/ProductViews';
@@ -28,7 +29,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const category = getCategory(params.category);
   if (!category) return {};
-  return {
+  return pageMetadata(`/products/${category.slug}/`, {
     title: categorySearchTitles[category.slug] || `${category.name} Industrial Sourcing`,
     description: `${category.summary} Review ${category.items.length} industrial product families, project documentation needs and global sourcing options with IKINOVAC GLOBAL.`,
     alternates: { canonical: `/products/${category.slug}/`, languages: { en: `/products/${category.slug}/`, 'x-default': `/products/${category.slug}/` } },
@@ -46,7 +47,7 @@ export function generateMetadata({ params }) {
       images: ['/og.png']
     },
     robots: { index: true, follow: true }
-  };
+  });
 }
 
 export default function CategoryPage({ params }) {

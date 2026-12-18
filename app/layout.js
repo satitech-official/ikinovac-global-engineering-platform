@@ -1,3 +1,5 @@
+import SiteAnalytics from '@/components/SiteAnalytics';
+import { pageMetadata } from '@/lib/site-cms';
 import Script from 'next/script';
 import './globals.css';
 import './editorial-refresh.css';
@@ -28,7 +30,7 @@ const socialProfiles = [
 const defaultTitle = 'IKINOVAC GLOBAL | Industrial Sourcing & Engineering Procurement';
 const defaultDescription = 'Global industrial sourcing and engineering procurement for valves, piping, automation, instrumentation, MRO and project supply. Send IKINOVAC GLOBAL your RFQ.';
 
-export const metadata = {
+export const metadata = pageMetadata('/', {
   metadataBase: new URL(siteUrl),
   title: {
     default: defaultTitle,
@@ -134,7 +136,7 @@ export const metadata = {
   other: {
     'content-language': 'en'
   }
-};
+});
 
 const legacyGithubPagesRedirect = String.raw`
   (function () {
@@ -263,15 +265,6 @@ export default function RootLayout({ children }) {
     {children}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-    {gaId && <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-      <Script id="ikinovac-ga4" strategy="afterInteractive">{`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', '${gaId}', { anonymize_ip: true });
-      `}</Script>
-    </>}
+    <SiteAnalytics gaId={gaId} />
   </body></html>;
 }

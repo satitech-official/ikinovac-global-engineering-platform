@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import { GlobalPresencePage } from '@/components/ContentPages';
 import { globalMarkets } from '@/lib/markets';
 
-export const metadata = {
+export const metadata = pageMetadata('/global-presence/', {
   title: 'Global Industrial Supply Network',
   description: 'Explore IKINOVAC GLOBAL industrial sourcing, engineering procurement and project supply for the USA, UK, UAE, Saudi Arabia and key African markets. Request an RFQ.',
   alternates: { canonical: '/global-presence/', languages: { en: '/global-presence/', 'x-default': '/global-presence/' } },
@@ -26,7 +27,7 @@ export const metadata = {
     url: '/global-presence/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const siteUrl = 'https://www.ikinovac.com';

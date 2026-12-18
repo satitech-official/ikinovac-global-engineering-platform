@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/site-cms';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PublicPage from '@/components/PublicPage';
@@ -48,7 +49,7 @@ export function generateMetadata({ params }) {
   if (!market) return {};
   const path = `/global-presence/${market.slug}/`;
   const seoName = seoMarketNames[market.slug] || market.name;
-  return {
+  return pageMetadata(`/global-presence/${market.slug}/`, {
     title: marketSearchTitles[market.slug] || `${seoName} Industrial Supply & Procurement`,
     description: `Industrial sourcing, valves, automation, piping and instrumentation for ${market.name} projects. Explore IKINOVAC GLOBAL supply capabilities and send an RFQ.`,
     keywords: market.keywords,
@@ -67,7 +68,7 @@ export function generateMetadata({ params }) {
       images: ['/og.png']
     },
     robots: { index: true, follow: true }
-  };
+  });
 }
 
 export default function MarketPage({ params }) {

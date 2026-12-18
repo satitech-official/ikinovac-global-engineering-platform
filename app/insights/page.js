@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import InsightsPage from '@/components/InsightsPage';
 import { insights } from '@/lib/content';
 
-export const metadata = {
+export const metadata = pageMetadata('/insights/', {
   title: 'Industrial Procurement Knowledge Hub',
   description: 'Technical guides on valves, engineering procurement, global sourcing, materials and project supply for international industrial buyers.',
   alternates: { canonical: '/insights/', languages: { en: '/insights/', 'x-default': '/insights/' } },
@@ -20,7 +21,7 @@ export const metadata = {
     url: '/insights/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const siteUrl = 'https://www.ikinovac.com';

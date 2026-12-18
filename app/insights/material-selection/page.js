@@ -1,7 +1,8 @@
+import { pageMetadata } from '@/lib/site-cms';
 import Link from 'next/link';
 import PublicPage from '@/components/PublicPage';
 
-export const metadata = {
+export const metadata = pageMetadata('/insights/material-selection/', {
   title: 'Material Specification Checklist',
   description: 'A practical checklist for industrial material grades, standards, traceability, service conditions and documentation during global sourcing and procurement.',
   alternates: { canonical: '/insights/material-selection/', languages: { en: '/insights/material-selection/', 'x-default': '/insights/material-selection/' } },
@@ -12,7 +13,7 @@ export const metadata = {
     url: '/insights/material-selection/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const articleSchema = {

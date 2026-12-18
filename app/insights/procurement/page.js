@@ -1,7 +1,8 @@
+import { pageMetadata } from '@/lib/site-cms';
 import Link from 'next/link';
 import PublicPage from '@/components/PublicPage';
 
-export const metadata = {
+export const metadata = pageMetadata('/insights/procurement/', {
   title: 'Engineering Procurement RFQ Checklist',
   description: 'A practical RFQ checklist for industrial buyers covering technical scope, quantities, documentation, commercial terms, logistics and delivery context.',
   alternates: { canonical: '/insights/procurement/', languages: { en: '/insights/procurement/', 'x-default': '/insights/procurement/' } },
@@ -12,7 +13,7 @@ export const metadata = {
     url: '/insights/procurement/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const articleSchema = {

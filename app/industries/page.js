@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import { IndustriesPage } from '@/components/ContentPages';
 import { industries } from '@/lib/content';
 
-export const metadata = {
+export const metadata = pageMetadata('/industries/', {
   title: 'Industrial Supply by Industry',
   description: 'Industrial sourcing and project procurement for oil & gas, petrochemical, power, LNG, marine, mining, manufacturing and infrastructure projects.',
   alternates: { canonical: '/industries/', languages: { en: '/industries/', 'x-default': '/industries/' } },
@@ -21,7 +22,7 @@ export const metadata = {
     url: '/industries/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const siteUrl = 'https://www.ikinovac.com';

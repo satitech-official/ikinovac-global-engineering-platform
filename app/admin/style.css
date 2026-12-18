@@ -1,0 +1,16 @@
+.cms { max-width: 860px; margin: auto; padding: 48px 20px; color: #17332a; font-family: system-ui, sans-serif; }
+.cms header, .cms nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.cms nav { justify-content: flex-start; }
+.cms h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 8px 0; }
+.cms h2 { font-size: 1.35rem; margin: 0 0 12px; }
+.cms a { color: #096348; text-decoration: underline; }
+.cms p { line-height: 1.5; margin: 10px 0; }
+.cms-panel { background: #fff; padding: clamp(16px, 4vw, 28px); border: 1px solid #c8d9d2; border-radius: 12px; margin: 0 0 18px; min-inline-size: 0; }
+.cms label { display: grid; gap: 6px; margin: 16px 0; font-weight: 600; }
+.cms input, .cms select, .cms textarea { width: 100%; padding: 10px; border: 1px solid #869b91; border-radius: 6px; background: #fff; color: #17332a; font: inherit; font-weight: 400; }
+.cms textarea { min-height: 95px; resize: vertical; }
+.cms button { padding: 9px 15px; min-height: 42px; border: 1px solid #28604c; border-radius: 6px; color: #fff; background: #245440; font: inherit; }
+.cms button[aria-pressed="false"] { background: #fff; color: #245440; }
+.cms button:disabled { opacity: .55; }
+.cms-image { padding: 14px; margin-bottom: 12px; border: 1px solid #c8d9d2; border-radius: 8px; }
+.cms-preview { width: 160px; height: 96px; object-fit: contain; display: block; background: #f0f4f1; }

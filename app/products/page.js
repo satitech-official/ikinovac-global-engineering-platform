@@ -1,8 +1,9 @@
+import { pageMetadata } from '@/lib/site-cms';
 import PublicPage from '@/components/PublicPage';
 import CataloguePage from '@/components/CataloguePage';
 import { catalogueCategories } from '@/lib/catalogue';
 
-export const metadata = {
+export const metadata = pageMetadata('/products/', {
   title: 'Industrial Products & Supply Directory',
   description: 'Explore 12 industrial product categories including valves, actuators, piping, flanges, instruments, pumps and MRO products. Request global sourcing support from IKINOVAC.',
   alternates: { canonical: '/products/', languages: { en: '/products/', 'x-default': '/products/' } },
@@ -21,7 +22,7 @@ export const metadata = {
     url: '/products/',
     images: ['/og.png']
   }
-};
+});
 
 export default function ProductsPage() {
   const collectionSchema = {

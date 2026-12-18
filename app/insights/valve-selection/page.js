@@ -1,7 +1,8 @@
+import { pageMetadata } from '@/lib/site-cms';
 import Link from 'next/link';
 import PublicPage from '@/components/PublicPage';
 
-export const metadata = {
+export const metadata = pageMetadata('/insights/valve-selection/', {
   title: 'Industrial Valve Selection Guide',
   description: 'Prepare an industrial valve RFQ with service, pressure, temperature, materials, actuation, standards, quantity, documentation and delivery requirements.',
   alternates: { canonical: '/insights/valve-selection/', languages: { en: '/insights/valve-selection/', 'x-default': '/insights/valve-selection/' } },
@@ -12,7 +13,7 @@ export const metadata = {
     url: '/insights/valve-selection/',
     images: ['/og.png']
   }
-};
+});
 
 export default function Page() {
   const articleSchema = {
