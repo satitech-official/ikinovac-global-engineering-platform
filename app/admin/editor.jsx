@@ -4,8 +4,7 @@ import { useRef, useState } from 'react';
 import { assetUrl } from '@/lib/assets';
 
 const repository = 'satitech-official/ikinovac-global-engineering-platform';
-const branch = 'main';
-const contentPath = 'data/site-cms.json';
+const endpoint = process.env.NEXT_PUBLIC_IKINOVAC_CMS_URL;
 const seoFields = [
   ['title', 'Meta title', 160],
   ['description', 'Meta description', 500],
@@ -20,26 +19,16 @@ function imagePath(value) {
   return /^\/(?!\/)[\w./%?&=+-]+$/.test(value) || /^https:\/\/[^\s"'<>\\]+$/i.test(value);
 }
 
-async function api(token, path, method = 'GET', body) {
-  const response = await fetch(`https://api.github.com/repos/${repository}/${path}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      ...(body && { 'Content-Type': 'application/json' })
-    },
-    ...(body && { body: JSON.stringify(body) })
+async function api(action, payload, session) {
+  if (!endpoint || !/^https:\/\/[a-z0-9-]+\.vercel\.app\/api\/cms$/.test(endpoint)) throw new Error('Admin service has not been configured.');
+  const response = await fetch(endpoint, {
+    method:'POST', redirect:'error', credentials:'omit',
+    headers:{'Content-Type':'application/json', ...(session && {Authorization:'Bearer '+session})},
+    body:JSON.stringify({...payload, action})
   });
-  if (!response.ok) throw new Error(
-    response.status === 401 || response.status === 403 ? 'GitHub rejected access. Check the token, repository permission and organization approval.' :
-    response.status === 409 || response.status === 422 ? 'GitHub rejected the update. Check branch rules or retry if the branch changed during publishing.' :
-    `GitHub returned HTTP ${response.status}.`
-  );
-  return response.json();
-}
-
-async function readContent(token) {
-  return api(token, `contents/${contentPath}?ref=${branch}`);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Could not reach the admin service.');
+  return result;
 }
 
 function Fields({ fields, entry, update }) {
@@ -79,16 +68,15 @@ export default function Editor({ pages, products }) {
   async function signIn(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const value = new FormData(form).get('token').trim();
+    const fields = new FormData(form);
     form.reset();
     setBusy(true);
     setStatus('');
     try {
-      const file = await readContent(value);
-      const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
-      setData(JSON.parse(new TextDecoder().decode(bytes)));
-      revision.current = file.sha;
-      token.current = value;
+      const result = await api('login',{email:fields.get('email'),password:fields.get('password')});
+      setData(result.data);
+      revision.current = result.revision;
+      token.current = result.session;
     } catch (error) {
       setStatus(error.message);
     } finally {
@@ -143,27 +131,22 @@ export default function Editor({ pages, products }) {
           if (pending[image.src]) uploads.add(image.src);
         }
       }
-      const access = token.current;
-      const head = await api(access, `git/ref/heads/${branch}`);
-      const latest = await api(access, `contents/${contentPath}?ref=${head.object.sha}`);
-      if (latest.sha !== revision.current) throw new Error('Another editor published changes. Keep a copy of your edits, then sign in again to load the latest version.');
-      const parent = await api(access, `git/commits/${head.object.sha}`);
-      const tree = [{ path: contentPath, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) + '\n' }];
+      const next = structuredClone(data);
+      const files = [];
       for (const path of uploads) {
-        const blob = await api(access, 'git/blobs', 'POST', { content: pending[path].split(',')[1], encoding: 'base64' });
-        tree.push({ path: 'public' + path, mode: '100644', type: 'blob', sha: blob.sha });
+        const file = await api('upload',{image:pending[path]},token.current);
+        files.push(file);
+        for (const item of Object.values(next.products)) {
+          for (const image of item.gallery || []) if (image.src === path) image.src = file.src;
+        }
       }
-      const updated = await api(access, 'git/trees', 'POST', { base_tree: parent.tree.sha, tree });
-      const published = await api(access, 'git/commits', 'POST', {
-        message: 'Publish Ikinovac website content', tree: updated.sha, parents: [head.object.sha]
-      });
-      const publishedFile = await api(access, `contents/${contentPath}?ref=${published.sha}`);
-      await api(access, `git/refs/heads/${branch}`, 'PATCH', { sha: published.sha, force: false });
-      revision.current = publishedFile.sha;
-      setCommit(published.sha);
+      const published = await api('publish',{revision:revision.current,data:next,uploads:files},token.current);
+      revision.current = published.revision;
+      setData(next);
+      setCommit(published.commit || '');
       setPending({});
       setDirty(false);
-      setStatus('Changes saved. GitHub Pages will publish them after the build passes.');
+      setStatus(published.unchanged ? 'No changes to publish.' : 'Changes saved. GitHub Pages will publish them after the build passes.');
     } catch (error) {
       setStatus(error.message);
     } finally {
@@ -186,10 +169,9 @@ export default function Editor({ pages, products }) {
     <header><div><a href="/">IKINOVAC GLOBAL</a><h1>Website admin</h1></div>{data && <button type="button" disabled={busy} onClick={signOut}>Sign out</button>}</header>
     {!data ? <form method="post" onSubmit={signIn} className="cms-panel">
       <h2>Editor sign-in</h2>
-      <p>Use a fine-grained GitHub access token for the IKINOVAC website repository with <strong>Contents: Read and write</strong>. Your token is held in this tab until sign-out or refresh.</p>
-      <label>GitHub access token<input name="token" type="password" required autoComplete="off" autoCapitalize="off" spellCheck={false} /></label>
-      <button disabled={busy}>{busy ? 'Connecting…' : 'Sign in'}</button>
-      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Create an access token in GitHub</a></p>
+      <label>Email address<input name="email" type="email" required autoComplete="username" autoCapitalize="off" /></label>
+      <label>Password<input name="password" type="password" required autoComplete="current-password" maxLength={256} /></label>
+      <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
     </form> : <>
       <nav aria-label="Editor sections">
         <button type="button" aria-pressed={tab === 'pages'} disabled={busy} onClick={() => setTab('pages')}>Pages &amp; SEO</button>
