@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { assetUrl } from '@/lib/assets';
 
 const repository = 'satitech-official/ikinovac-global-engineering-platform';
-const endpoint = process.env.NEXT_PUBLIC_IKINOVAC_CMS_URL;
+const endpoint = process.env.NEXT_PUBLIC_IKINOVAC_CMS_URL || 'https://ikinovac-admin-api.vercel.app/api/cms';
 const seoFields = [
   ['title', 'Meta title', 160],
   ['description', 'Meta description', 500],
