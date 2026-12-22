@@ -243,6 +243,7 @@ function Footer() {
         <Link href="/industries">Industries <span>→</span></Link>
         <Link href="/global-presence">Global Presence <span>→</span></Link>
         <Link href="/contact">Contact Us <span>→</span></Link>
+        <Link href="/admin/" prefetch={false} rel="nofollow">Admin Login <span>→</span></Link>
       </nav>
 
       <section className="footer-v3-network" aria-label="Global supply network">
