@@ -248,6 +248,7 @@ export default function RootLayout({ children }) {
 
   return <html lang="en" dir="ltr">
     <head>
+      <meta name="google-site-verification" content="ixg7A_1Mr6tpLC_bshTFKPT8KU_28MZUtTmToJV97Qg" />
       <script id="legacy-ikinovac-pages-redirect" dangerouslySetInnerHTML={{ __html: legacyGithubPagesRedirect }} />
     </head>
     <body>
