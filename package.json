@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "prebuild": "node scripts/generate-favicons.mjs"
+    "prebuild": "node scripts/generate-favicons.mjs",
+    "postbuild": "node scripts/install-homepage-gtm.mjs"
   },
   "dependencies": {
     "next": "15.1.3",
